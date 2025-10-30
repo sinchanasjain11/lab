@@ -1,0 +1,631 @@
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        // Ask user to enter a number
+        Console.Write("Enter a number: ");
+        int number = Convert.ToInt32(Console.ReadLine());
+
+        // Check if number is even or odd
+        if (number % 2 == 0)
+        {
+            Console.WriteLine($"{number} is Even.");
+        }
+        else
+        {
+            Console.WriteLine($"{number} is Odd.");
+        }
+    }
+}
+
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Console.Write("Enter a number: ");
+        double num = Convert.ToDouble(Console.ReadLine());
+
+        double result = Math.Sqrt(num);
+        Console.WriteLine($"Square root of {num} is {result}");
+    }
+}
+
+
+using System;
+
+class Person
+{
+    // Data members (attributes)
+    public string Name;
+    public int Age;
+    public string City;
+
+    // Method to display person details
+    public void Display()
+    {
+        Console.WriteLine("Person Details:");
+        Console.WriteLine($"Name: {Name}");
+        Console.WriteLine($"Age: {Age}");
+        Console.WriteLine($"City: {City}");
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        // Create object of Person class
+        Person p1 = new Person();
+
+        // Take input from user
+        Console.Write("Enter Name: ");
+        p1.Name = Console.ReadLine();
+
+        Console.Write("Enter Age: ");
+        p1.Age = Convert.ToInt32(Console.ReadLine());
+
+        Console.Write("Enter City: ");
+        p1.City = Console.ReadLine();
+
+        // Call display method
+        p1.Display();
+    }
+}
+
+
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Console.Write("Enter a number: ");
+        int number = Convert.ToInt32(Console.ReadLine());
+        int reverse = 0;
+
+        while (number > 0)
+        {
+            int digit = number % 10;      // Get last digit
+            reverse = (reverse * 10) + digit; // Build reversed number
+            number = number / 10;         // Remove last digit
+        }
+
+        Console.WriteLine($"Reversed number: {reverse}");
+    }
+}
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Console.Write("Enter a number: ");
+        int number = Convert.ToInt32(Console.ReadLine());
+        int sum = 0;
+
+        while (number > 0)
+        {
+            int digit = number % 10;  // Extract last digit
+            sum += digit;              // Add digit to sum
+            number = number / 10;      // Remove last digit
+        }
+
+        Console.WriteLine($"Sum of digits = {sum}");
+    }
+}
+
+using System;
+
+// Define the interface
+interface IVehicle
+{
+    void Start();
+    void Stop();
+}
+
+// Implementing the interface in Car class
+class Car : IVehicle
+{
+    public void Start()
+    {
+        Console.WriteLine("Car has started.");
+    }
+
+    public void Stop()
+    {
+        Console.WriteLine("Car has stopped.");
+    }
+}
+
+// Implementing the interface in Bike class
+class Bike : IVehicle
+{
+    public void Start()
+    {
+        Console.WriteLine("Bike has started.");
+    }
+
+    public void Stop()
+    {
+        Console.WriteLine("Bike has stopped.");
+    }
+}
+
+// Implementing the interface in Bus class
+class Bus : IVehicle
+{
+    public void Start()
+    {
+        Console.WriteLine("Bus has started.");
+    }
+
+    public void Stop()
+    {
+        Console.WriteLine("Bus has stopped.");
+    }
+}
+
+// Main program
+class Program
+{
+    static void Main()
+    {
+        // Creating objects using interface reference
+        IVehicle car = new Car();
+        IVehicle bike = new Bike();
+        IVehicle bus = new Bus();
+
+        Console.WriteLine("=== Vehicle Actions ===");
+
+        car.Start();
+        car.Stop();
+
+        bike.Start();
+        bike.Stop();
+
+        bus.Start();
+        bus.Stop();
+    }
+}
+using System;
+
+// Abstract base class
+abstract class Dessert
+{
+    // Common step
+    public void AddSugar()
+    {
+        Console.WriteLine("Adding sugar...");
+    }
+
+    // Abstract method (different for each dessert)
+    public abstract void Prepare();
+
+    // Common step
+    public void Serve()
+    {
+        Console.WriteLine("Serving to the customer.\n");
+    }
+}
+
+// Derived class for Ice-Cream
+class IceCream : Dessert
+{
+    public override void Prepare()
+    {
+        Console.WriteLine("Churning and freezing the mixture.");
+    }
+}
+
+// Derived class for Cake
+class Cake : Dessert
+{
+    public override void Prepare()
+    {
+        Console.WriteLine("Baking in the oven.");
+    }
+}
+
+// Derived class for Gulab Jamun
+class GulabJamun : Dessert
+{
+    public override void Prepare()
+    {
+        Console.WriteLine("Frying dough balls and soaking in syrup.");
+    }
+}
+
+// Main Program
+class Program
+{
+    static void Main()
+    {
+        // Create objects for each dessert
+        Dessert iceCream = new IceCream();
+        Dessert cake = new Cake();
+        Dessert gulabJamun = new GulabJamun();
+
+        Console.WriteLine("=== Dessert Preparation Process ===\n");
+
+        Console.WriteLine("Ice-Cream:");
+        iceCream.AddSugar();
+        iceCream.Prepare();
+        iceCream.Serve();
+
+        Console.WriteLine("Cake:");
+        cake.AddSugar();
+        cake.Prepare();
+        cake.Serve();
+
+        Console.WriteLine("Gulab Jamun:");
+        gulabJamun.AddSugar();
+        gulabJamun.Prepare();
+        gulabJamun.Serve();
+    }
+}
+using System;
+
+// Base class
+class BankAccount
+{
+    protected double balance; // Accessible in derived classes
+
+    public BankAccount(double initialBalance)
+    {
+        balance = initialBalance;
+    }
+
+    // Method to deposit money
+    public void Deposit(double amount)
+    {
+        balance += amount;
+        Console.WriteLine($"Deposited: {amount}. Current Balance: {balance}");
+    }
+
+    // Method to withdraw money
+    public void Withdraw(double amount)
+    {
+        if (amount <= balance)
+        {
+            balance -= amount;
+            Console.WriteLine($"Withdrawn: {amount}. Current Balance: {balance}");
+        }
+        else
+        {
+            Console.WriteLine("Insufficient balance!");
+        }
+    }
+
+    // Method to display current balance
+    public void ShowBalance()
+    {
+        Console.WriteLine($"Current Balance: {balance}");
+    }
+}
+
+// Derived class
+class SavingAccount : BankAccount
+{
+    private double interestRate;
+
+    public SavingAccount(double initialBalance, double interestRate)
+        : base(initialBalance) // Call base class constructor
+    {
+        this.interestRate = interestRate;
+    }
+
+    // Method to add interest
+    public void AddInterest()
+    {
+        double interest = balance * interestRate / 100;
+        balance += interest;
+        Console.WriteLine($"Interest Added: {interest}. New Balance: {balance}");
+    }
+}
+
+// Main program
+class Program
+{
+    static void Main()
+    {
+        // Create SavingAccount object
+        SavingAccount myAccount = new SavingAccount(1000, 5); // 5% interest rate
+
+        Console.WriteLine("=== Bank Account Operations ===");
+        myAccount.ShowBalance();
+
+        myAccount.Deposit(500);
+        myAccount.Withdraw(200);
+        myAccount.AddInterest();
+        myAccount.ShowBalance();
+    }
+}
+using System;
+
+// Base class
+class Book
+{
+    // Fields
+    public string Title;
+    public string Author;
+
+    // Constructor
+    public Book(string title, string author)
+    {
+        Title = title;
+        Author = author;
+    }
+
+    // Method to display book details
+    public void DisplayBookInfo()
+    {
+        Console.WriteLine($"Title: {Title}");
+        Console.WriteLine($"Author: {Author}");
+    }
+}
+
+// Derived class
+class EBook : Book
+{
+    // Additional fields
+    public double Size;     // in MB
+    public string Format;   // e.g., PDF, EPUB, MOBI
+
+    // Constructor
+    public EBook(string title, string author, double size, string format)
+        : base(title, author) // Call base class constructor
+    {
+        Size = size;
+        Format = format;
+    }
+
+    // Method to display ebook details
+    public void DisplayEBookInfo()
+    {
+        // Call base class method
+        DisplayBookInfo();
+        Console.WriteLine($"File Size: {Size} MB");
+        Console.WriteLine($"Format: {Format}");
+    }
+}
+
+// Main Program
+class Program
+{
+    static void Main()
+    {
+        // Create EBook object
+        EBook ebook = new EBook("C# Programming", "James Smith", 2.5, "PDF");
+
+        Console.WriteLine("=== EBook Details ===");
+        ebook.DisplayEBookInfo();
+    }
+}
+using System;
+
+// Base class
+class Vehicle
+{
+    // Fields
+    public string Model;
+    public string Brand;
+    public double RentalPricePerDay;
+
+    // Constructor
+    public Vehicle(string model, string brand, double rentalPricePerDay)
+    {
+        Model = model;
+        Brand = brand;
+        RentalPricePerDay = rentalPricePerDay;
+    }
+
+    // Method to display vehicle details
+    public void DisplayVehicleInfo()
+    {
+        Console.WriteLine($"Brand: {Brand}");
+        Console.WriteLine($"Model: {Model}");
+        Console.WriteLine($"Rental Price per Day: ₹{RentalPricePerDay}");
+    }
+}
+
+// Derived class
+class Car : Vehicle
+{
+    // Additional fields
+    public int NumberOfSeats;
+    public string FuelType;
+
+    // Constructor
+    public Car(string model, string brand, double rentalPricePerDay, int numberOfSeats, string fuelType)
+        : base(model, brand, rentalPricePerDay) // Call base class constructor
+    {
+        NumberOfSeats = numberOfSeats;
+        FuelType = fuelType;
+    }
+
+    // Method to display car details
+    public void DisplayCarInfo()
+    {
+        // Call base class method
+        DisplayVehicleInfo();
+        Console.WriteLine($"Number of Seats: {NumberOfSeats}");
+        Console.WriteLine($"Fuel Type: {FuelType}");
+    }
+}
+
+// Main program
+class Program
+{
+    static void Main()
+    {
+        // Create Car object
+        Car car1 = new Car("Swift Dzire", "Maruti Suzuki", 1800, 5, "Petrol");
+
+        Console.WriteLine("=== Car Rental Details ===");
+        car1.DisplayCarInfo();
+    }
+}
+using System;
+
+// Base class
+class Product
+{
+    public string Name;
+    public double Price;
+
+    public Product(string name, double price)
+    {
+        Name = name;
+        Price = price;
+    }
+
+    public void DisplayProductInfo()
+    {
+        Console.WriteLine($"Product Name: {Name}");
+        Console.WriteLine($"Price: ₹{Price}");
+    }
+}
+
+// Derived class
+class ElectronicProduct : Product
+{
+    public string Brand;
+    public int Warranty; // in years
+
+    public ElectronicProduct(string name, double price, string brand, int warranty)
+        : base(name, price) // Call base class constructor
+    {
+        Brand = brand;
+        Warranty = warranty;
+    }
+
+    public void DisplayElectronicInfo()
+    {
+        DisplayProductInfo();
+        Console.WriteLine($"Brand: {Brand}");
+        Console.WriteLine($"Warranty: {Warranty} Year(s)");
+    }
+}
+
+// Further derived class
+class Smartphone : ElectronicProduct
+{
+    public string OperatingSystem;
+    public int StorageCapacity; // in GB
+
+    public Smartphone(string name, double price, string brand, int warranty, string os, int storage)
+        : base(name, price, brand, warranty) // Call parent class constructor
+    {
+        OperatingSystem = os;
+        StorageCapacity = storage;
+    }
+
+    public void DisplaySmartphoneInfo()
+    {
+        DisplayElectronicInfo();
+        Console.WriteLine($"Operating System: {OperatingSystem}");
+        Console.WriteLine($"Storage Capacity: {StorageCapacity} GB");
+    }
+}
+
+// Main Program
+class Program
+{
+    static void Main()
+    {
+        // Create Smartphone object
+        Smartphone phone = new Smartphone("Galaxy S23", 69999, "Samsung", 2, "Android", 256);
+
+        Console.WriteLine("=== Smartphone Product Details ===");
+        phone.DisplaySmartphoneInfo();
+    }
+}
+using System;
+
+// Base class
+class Payment
+{
+    public double Amount;
+    public string Date;
+
+    public Payment(double amount, string date)
+    {
+        Amount = amount;
+        Date = date;
+    }
+
+    // Virtual method to be overridden
+    public virtual void ProcessPayment()
+    {
+        Console.WriteLine($"Processing payment of ₹{Amount} on {Date}.");
+    }
+}
+
+// Derived class for Credit Card Payment
+class CreditCardPayment : Payment
+{
+    public string CardNumber;
+    public string CardHolderName;
+
+    public CreditCardPayment(double amount, string date, string cardNumber, string cardHolderName)
+        : base(amount, date)
+    {
+        CardNumber = cardNumber;
+        CardHolderName = cardHolderName;
+    }
+
+    // Override method
+    public override void ProcessPayment()
+    {
+        Console.WriteLine("=== Credit Card Payment ===");
+        Console.WriteLine($"Amount: ₹{Amount}");
+        Console.WriteLine($"Date: {Date}");
+        Console.WriteLine($"Card Holder: {CardHolderName}");
+        Console.WriteLine($"Card Number: **** **** **** {CardNumber.Substring(CardNumber.Length - 4)}");
+        Console.WriteLine("Payment processed successfully using Credit Card.\n");
+    }
+}
+
+// Derived class for UPI Payment
+class UPIPayment : Payment
+{
+    public string UPIID;
+    public string BankName;
+
+    public UPIPayment(double amount, string date, string upiId, string bankName)
+        : base(amount, date)
+    {
+        UPIID = upiId;
+        BankName = bankName;
+    }
+
+    // Override method
+    public override void ProcessPayment()
+    {
+        Console.WriteLine("=== UPI Payment ===");
+        Console.WriteLine($"Amount: ₹{Amount}");
+        Console.WriteLine($"Date: {Date}");
+        Console.WriteLine($"UPI ID: {UPIID}");
+        Console.WriteLine($"Bank: {BankName}");
+        Console.WriteLine("Payment processed successfully using UPI.\n");
+    }
+}
+
+// Main program
+class Program
+{
+    static void Main()
+    {
+        // Credit Card Payment
+        CreditCardPayment creditPayment = new CreditCardPayment(2500.00, "30-10-2025", "1234567812345678", "Sinchana S");
+        creditPayment.ProcessPayment();
+
+        // UPI Payment
+        UPIPayment upiPayment = new UPIPayment(1200.50, "30-10-2025", "sinchana@upi", "SBI Bank");
+        upiPayment.ProcessPayment();
+    }
+}
